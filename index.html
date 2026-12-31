@@ -218,7 +218,6 @@
             transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.5s ease;
         }
 
-        /* تأثير الشريط اللاصق الوردي (Washi Tape Effect) */
         .polaroid-card::before {
             content: '';
             position: absolute;
@@ -270,7 +269,6 @@
             margin-top: 16px;
         }
 
-        /* بديل اختيار الصورة المحلية عند عدم وجودها في المجلد */
         .upload-fallback {
             position: absolute;
             inset: 0;
@@ -311,147 +309,126 @@
             display: none;
         }
 
-        /* بطاقة الكولاج الكامل (Glassmorphic Soft-Pink Frame) */
-        .collage-wrapper {
-            max-width: 420px;
+        /* =========================================================
+           الجالاري التفاعلي (بديل الكولاج)
+           ========================================================= */
+        .gallery-carousel-wrap {
+            max-width: 440px;
             margin: 0 auto;
-            background: rgba(255, 255, 255, 0.7);
+            background: rgba(255, 255, 255, 0.78);
             border: 1px solid var(--rose-border);
             border-radius: 26px;
             padding: 18px;
             backdrop-filter: blur(12px);
             box-shadow: var(--shadow-soft);
-            text-align: center;
         }
 
-        .collage-frame {
+        .gallery-track {
+            display: flex;
+            gap: 14px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+            padding-bottom: 6px;
+        }
+
+        .gallery-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .gallery-slide {
+            flex: 0 0 100%;
+            scroll-snap-align: center;
+            background: #ffffff;
+            border: 1px solid rgba(243, 198, 211, 0.65);
+            border-radius: 20px;
+            padding: 12px;
+        }
+
+        .gallery-slide-frame {
             position: relative;
             width: 100%;
             aspect-ratio: 9 / 16;
-            border-radius: 20px;
+            max-height: 540px;
+            border-radius: 14px;
             overflow: hidden;
-            background: var(--bg-rose);
+            background: #fdf4f7;
+            display: flex;
+            align-items: center;
+            justify-content: center;
         }
 
-        .collage-frame img {
+        .gallery-slide-frame img {
             width: 100%;
             height: 100%;
-            object-fit: cover;
+            object-fit: contain;
             display: block;
         }
 
-        .collage-caption {
-            margin-top: 14px;
+        .gallery-slide figcaption {
+            text-align: center;
             font-size: 0.92rem;
             color: var(--text-muted);
+            margin-top: 10px;
         }
 
-        /* =========================================================
-           7. محطات حلوة من 2026
-           ========================================================= */
-        .highlights-section {
-            padding: 68px 0;
-        }
-
-        .highlights-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 24px;
-        }
-
-        .highlight-card {
-            background: var(--card-white);
-            border: 1px solid var(--rose-border);
-            border-radius: 22px;
-            padding: 34px 24px;
-            text-align: center;
-            box-shadow: 0 12px 30px rgba(219, 112, 147, 0.1);
-            backdrop-filter: blur(8px);
-            transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-
-        .highlight-card:hover {
-            transform: translateY(-5px);
-            border-color: var(--rose-accent);
-            box-shadow: 0 18px 40px rgba(219, 112, 147, 0.18);
-        }
-
-        .highlight-icon {
-            display: inline-flex;
+        .gallery-controls {
+            display: flex;
             align-items: center;
-            justify-content: center;
-            width: 50px;
-            height: 50px;
-            border-radius: 50%;
-            background: var(--bg-rose);
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 12px;
+        }
+
+        .gallery-nav-btn {
             border: 1px solid var(--rose-border);
-            color: var(--rose-deep);
-            font-size: 1.3rem;
-            margin-bottom: 18px;
-        }
-
-        .highlight-card h3 {
-            font-family: var(--font-serif);
-            font-size: 1.45rem;
+            background: var(--rose-soft);
             color: var(--text-plum);
-            font-weight: 700;
-            margin-bottom: 10px;
-        }
-
-        .highlight-card p {
-            font-size: 0.96rem;
-            color: var(--text-muted);
-            line-height: 1.85;
-        }
-
-        /* =========================================================
-           8. رسالة السنة الجديدة والختام
-           ========================================================= */
-        .closing-section {
-            padding: 68px 0 36px;
-        }
-
-        .closing-card {
-            max-width: 720px;
-            margin: 0 auto;
-            background: rgba(255, 255, 255, 0.86);
-            border: 1px solid var(--rose-border);
-            backdrop-filter: blur(12px);
-            border-radius: 28px;
-            padding: 46px 38px;
-            text-align: center;
-            box-shadow: var(--shadow-soft);
-        }
-
-        .quote-mark {
-            font-family: var(--font-serif);
-            font-size: 3.4rem;
-            color: var(--rose-accent);
-            opacity: 0.5;
-            line-height: 0.6;
-            margin-bottom: 18px;
-            user-select: none;
-        }
-
-        .closing-text {
-            font-family: var(--font-serif);
-            font-size: clamp(1.25rem, 2.7vw, 1.65rem);
-            color: var(--text-plum);
-            line-height: 2.05;
-            font-weight: 400;
-            margin-bottom: 28px;
-        }
-
-        .closing-signature {
-            font-size: 0.95rem;
-            color: var(--text-dim);
+            padding: 8px 16px;
+            border-radius: 999px;
+            cursor: pointer;
+            font-family: inherit;
+            font-size: 0.9rem;
             font-weight: 500;
-            margin-top: 18px;
-            letter-spacing: 0.04em;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .gallery-nav-btn:hover {
+            background: #f5d3e2;
+        }
+
+        .gallery-nav-btn:active {
+            transform: scale(0.97);
+        }
+
+        .gallery-dots {
+            display: flex;
+            gap: 6px;
+            align-items: center;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .gallery-dots button {
+            width: 8px;
+            height: 8px;
+            padding: 0;
+            border: none;
+            border-radius: 50%;
+            background: #e3c4d1;
+            cursor: pointer;
+            transition: width 0.2s ease, background 0.2s ease;
+        }
+
+        .gallery-dots button[aria-current="true"] {
+            width: 22px;
+            border-radius: 999px;
+            background: var(--rose-accent);
         }
 
         /* =========================================================
-           9. مشغل الموسيقى العائم (Bottom-Left)
+           7. مشغل الموسيقى العائم (Bottom-Left)
            ========================================================= */
         .music-player {
             position: fixed;
@@ -548,15 +525,11 @@
         }
 
         /* =========================================================
-           10. التجاوب مع الجوال
+           8. التجاوب مع الجوال
            ========================================================= */
         @media (max-width: 640px) {
             .page-wrapper {
                 padding: 0 18px 110px;
-            }
-
-            .closing-card {
-                padding: 34px 22px;
             }
 
             .music-player {
@@ -565,292 +538,117 @@
                 padding: 8px 14px 8px 10px;
             }
         }
+
         .letter-section {
-  padding: 36px 16px;
-  display: flex;
-  justify-content: center;
-}
+            padding: 28px 16px 14px;
+            display: flex;
+            justify-content: center;
+        }
 
-.letter-box {
-  position: relative;
-  width: 100%;
-  max-width: 660px;
-  background: rgba(255, 250, 251, 0.94);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(219, 112, 147, 0.28);
-  border-radius: 26px;
-  padding: 34px 30px;
-  box-shadow:
-    0 18px 40px rgba(168, 76, 112, 0.10),
-    inset 0 1px 0 rgba(255, 255, 255, 0.9);
-  text-align: center;
-  box-sizing: border-box;
-}
+        .wishes-section {
+            padding: 0 16px 36px;
+            display: flex;
+            justify-content: center;
+        }
 
-.letter-box::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 24px;
-  right: 24px;
-  height: 3px;
-  border-radius: 0 0 999px 999px;
-  background: linear-gradient(90deg, transparent, #db7093, transparent);
-}
+        .letter-box,
+        .wishes-box {
+            position: relative;
+            width: 100%;
+            max-width: 680px;
+            background: rgba(255, 250, 251, 0.95);
+            backdrop-filter: blur(8px);
+            border: 1.5px solid rgba(219, 112, 147, 0.25);
+            border-radius: 26px;
+            box-shadow: 0 14px 32px rgba(168, 76, 112, 0.08);
+            text-align: center;
+            box-sizing: border-box;
+        }
 
-.letter-header {
-  margin-bottom: 20px;
-}
+        .letter-box {
+            padding: 32px 28px;
+        }
 
-.letter-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 50%;
-  background: #fdecef;
-  font-size: 1.25rem;
-  margin-bottom: 10px;
-}
+        .wishes-box {
+            padding: 24px 26px;
+            background: linear-gradient(180deg, #fff8fa 0%, #fdeff3 100%);
+        }
 
-.letter-title {
-  margin: 0;
-  font-size: clamp(1.45rem, 3vw, 1.95rem);
-  font-weight: 700;
-  color: #4a2334;
-  letter-spacing: 0;
-}
+        .letter-header,
+        .wishes-header {
+            margin-bottom: 14px;
+        }
 
-.letter-divider {
-  width: 64px;
-  height: 2px;
-  margin: 12px auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #f3c6d5, #db7093, #f3c6d5);
-}
+        .letter-badge,
+        .wishes-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: #fdecef;
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
 
-.letter-body {
-  margin: 0 auto 14px;
-  max-width: 54ch;
-  font-size: clamp(1.03rem, 2.1vw, 1.18rem);
-  line-height: 2.05;
-  color: #563544;
-  text-align: center;
-  overflow-wrap: break-word;
-}
+        .letter-title,
+        .wishes-title {
+            margin: 0;
+            font-size: clamp(1.25rem, 2.5vw, 1.85rem);
+            font-weight: 700;
+            color: #4a2334;
+        }
 
-.letter-closing {
-  margin-top: 16px;
-  margin-bottom: 0;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(219, 112, 147, 0.3);
-  color: #7a3e58;
-  font-weight: 500;
-}
+        .letter-divider,
+        .wishes-divider {
+            width: 58px;
+            height: 2px;
+            margin: 10px auto 0;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #f3c6d5, #db7093, #f3c6d5);
+        }
 
-@media (max-width: 600px) {
-  .letter-box {
-    padding: 26px 18px;
-    border-radius: 22px;
-  }
+        .letter-body,
+        .wishes-body {
+            margin: 0 auto;
+            max-width: 54ch;
+            font-size: clamp(1.02rem, 2vw, 1.16rem);
+            line-height: 2;
+            color: #563544;
+            overflow-wrap: break-word;
+        }
 
-  .letter-body {
-    line-height: 1.95;
-  }
-}
-    .wishes-section {
-  padding: 0 16px 36px;
-  display: flex;
-  justify-content: center;
-}
+        .letter-closing {
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px dashed rgba(219, 112, 147, 0.3);
+            color: #7a3e58;
+            font-weight: 500;
+        }
 
-.wishes-box {
-  position: relative;
-  width: 100%;
-  max-width: 660px;
-  background: rgba(255, 246, 248, 0.94);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(219, 112, 147, 0.25);
-  border-radius: 24px;
-  padding: 28px 28px;
-  box-shadow: 0 14px 32px rgba(168, 76, 112, 0.08);
-  text-align: center;
-  box-sizing: border-box;
-}
+        @media (max-width: 600px) {
+            .letter-box,
+            .wishes-box {
+                padding: 20px 18px;
+                border-radius: 20px;
+            }
 
-.wishes-header {
-  margin-bottom: 14px;
-}
+            .wishes-section {
+                padding-bottom: 96px;
+            }
 
-.wishes-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: #fdecef;
-  font-size: 1.15rem;
-  margin-bottom: 8px;
-}
-
-.wishes-title {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-  font-weight: 700;
-  color: #4a2334;
-}
-
-.wishes-divider {
-  width: 54px;
-  height: 2px;
-  margin: 10px auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #f3c6d5, #db7093, #f3c6d5);
-}
-
-.wishes-body {
-  margin: 0 auto;
-  max-width: 52ch;
-  font-size: clamp(1rem, 2vw, 1.14rem);
-  line-height: 2;
-  color: #5c3a48;
-  overflow-wrap: break-word;
-}
-
-@media (max-width: 600px) {
-  .wishes-box {
-    padding: 22px 18px;
-    border-radius: 20px;
-  }
-}.letter-section {
-  padding: 28px 16px 14px;
-  display: flex;
-  justify-content: center;
-}
-
-.wishes-section {
-  padding: 0 16px 36px;
-  display: flex;
-  justify-content: center;
-}
-
-.letter-box,
-.wishes-box {
-  position: relative;
-  width: 100%;
-  max-width: 680px;
-  background: rgba(255, 250, 251, 0.95);
-  backdrop-filter: blur(8px);
-  border: 1.5px solid rgba(219, 112, 147, 0.25);
-  border-radius: 26px;
-  box-shadow: 0 14px 32px rgba(168, 76, 112, 0.08);
-  text-align: center;
-  box-sizing: border-box;
-}
-
-.letter-box {
-  padding: 32px 28px;
-}
-
-.wishes-box {
-  padding: 24px 26px;
-  background: linear-gradient(180deg, #fff8fa 0%, #fdeff3 100%);
-}
-
-.letter-header,
-.wishes-header {
-  margin-bottom: 14px;
-}
-
-.letter-badge,
-.wishes-badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 42px;
-  height: 42px;
-  border-radius: 50%;
-  background: #fdecef;
-  font-size: 1.2rem;
-  margin-bottom: 8px;
-}
-
-.letter-title {
-  margin: 0;
-  font-size: clamp(1.45rem, 3vw, 1.9rem);
-  font-weight: 700;
-  color: #4a2334;
-}
-
-.wishes-title {
-  margin: 0;
-  font-size: clamp(1.25rem, 2.5vw, 1.55rem);
-  font-weight: 700;
-  color: #4a2334;
-}
-
-.letter-divider,
-.wishes-divider {
-  width: 58px;
-  height: 2px;
-  margin: 10px auto 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #f3c6d5, #db7093, #f3c6d5);
-}
-
-.letter-body,
-.wishes-body {
-  margin: 0 auto;
-  max-width: 54ch;
-  font-size: clamp(1.02rem, 2vw, 1.16rem);
-  line-height: 2;
-  color: #563544;
-  overflow-wrap: break-word;
-}
-
-.letter-closing {
-  margin-top: 16px;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(219, 112, 147, 0.3);
-  color: #7a3e58;
-  font-weight: 500;
-}
-
-@media (max-width: 600px) {
-  .letter-box {
-    padding: 24px 18px;
-    border-radius: 20px;
-  }
-
-  .wishes-box {
-    padding: 20px 18px;
-    border-radius: 20px;
-  }
-}
-@media (max-width: 600px) {
-  .wishes-section {
-    padding-bottom: 96px;
-  }
-
-  .letter-body,
-  .wishes-body {
-    font-size: 1rem;
-    line-height: 1.95;
-  }
-}</style>
+            .letter-body,
+            .wishes-body {
+                font-size: 1rem;
+                line-height: 1.95;
+            }
+        }
+    </style>
 </head>
 <body>
-         <audio id="bg-music" src="song.mp3" loop preload="metadata"></audio>
-    <!-- خلفية بتلات الزهر المتساقطة بنعومة والبريق -->
+    <audio id="bg-music" src="song.mp3" loop preload="metadata"></audio>
     <canvas id="petal-canvas"></canvas>
-
-    <!--
-        لإضافة أغنيتك الخاصة:
-        ضع ملف الأغنية باسم song.mp3 بجانب ملف index.html، ثم أزل علامات التعليق من السطر التالي:
-    -->
-    <!-- <audio id="bg-music" loop src="song.mp3"></audio> -->
 
     <main class="page-wrapper">
 
@@ -870,7 +668,7 @@
             </a>
         </section>
 
-        <!-- 2. معرض الذكريات (Polaroid Gallery) -->
+        <!-- 2. معرض الذكريات (Polaroid Gallery + Interactive Gallery) -->
         <section id="gallery" class="gallery-section">
             <div class="section-heading">
                 <h2>معرض الذكريات</h2>
@@ -936,68 +734,103 @@
                 </article>
             </div>
 
-            <!-- 3. بطاقة الكولاج الكامل -->
-            <div class="collage-wrapper">
-                <div class="collage-frame">
-                    <img
-                        src="lanaa.png"
-                        alt="كولاج ذكريات لانا 2027"
-                        onerror="showFallback(this)"
-                    >
-                    <label class="upload-fallback">
-                        <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5z" />
-                        </svg>
-                        <span>اضغط لاختيار صورة الكولاج من جهازك للمعاينة</span>
-                        <input type="file" accept="image/*" onchange="previewLocalFile(event, this)">
-                    </label>
+            <!-- الجالاري التفاعلي (بديل الكولاج) -->
+            <div class="gallery-carousel-wrap" aria-label="معرض الصور التفاعلي">
+                <div class="gallery-track" id="galleryTrack">
+                    <figure class="gallery-slide">
+                        <div class="gallery-slide-frame">
+                            <img src="L1.jpg" alt="ذكرى 1" loading="lazy" onerror="showFallback(this)">
+                            <label class="upload-fallback">
+                                <span>اختر L1 للمعاينة</span>
+                                <input type="file" accept="image/*" onchange="previewLocalFile(event, this)">
+                            </label>
+                        </div>
+                        <figcaption>1 / 4</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <div class="gallery-slide-frame">
+                            <img src="L2.jpg" alt="ذكرى 2" loading="lazy" onerror="showFallback(this)">
+                            <label class="upload-fallback">
+                                <span>اختر L2 للمعاينة</span>
+                                <input type="file" accept="image/*" onchange="previewLocalFile(event, this)">
+                            </label>
+                        </div>
+                        <figcaption>2 / 4</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <div class="gallery-slide-frame">
+                            <img src="L3.jpg" alt="ذكرى 3" loading="lazy" onerror="showFallback(this)">
+                            <label class="upload-fallback">
+                                <span>اختر L3 للمعاينة</span>
+                                <input type="file" accept="image/*" onchange="previewLocalFile(event, this)">
+                            </label>
+                        </div>
+                        <figcaption>3 / 4</figcaption>
+                    </figure>
+
+                    <figure class="gallery-slide">
+                        <div class="gallery-slide-frame">
+                            <img src="L4.jpg" alt="ذكرى 4" loading="lazy" onerror="showFallback(this)">
+                            <label class="upload-fallback">
+                                <span>اختر L4 للمعاينة</span>
+                                <input type="file" accept="image/*" onchange="previewLocalFile(event, this)">
+                            </label>
+                        </div>
+                        <figcaption>4 / 4</figcaption>
+                    </figure>
                 </div>
-                <p class="collage-caption">ذكرى لطيفة — لانا 2027</p>
+
+                <div class="gallery-controls">
+                    <button type="button" class="gallery-nav-btn" id="prevSlide" aria-label="الصورة السابقة">السابق</button>
+                    <div class="gallery-dots" id="galleryDots"></div>
+                    <button type="button" class="gallery-nav-btn" id="nextSlide" aria-label="الصورة التالية">التالي</button>
+                </div>
             </div>
         </section>
 
-    <section class="letter-section" dir="rtl">
-  <div class="letter-box">
-    <div class="letter-header">
-      <span class="letter-badge" aria-hidden="true">🤍</span>
-      <h2 class="letter-title">كلمة صغيرة قبل 2027</h2>
-      <div class="letter-divider"></div>
-    </div>
+        <section class="letter-section" dir="rtl">
+            <div class="letter-box">
+                <div class="letter-header">
+                    <span class="letter-badge" aria-hidden="true">🤍</span>
+                    <h2 class="letter-title">كلمة صغيرة قبل 2027</h2>
+                    <div class="letter-divider"></div>
+                </div>
 
-    <p class="letter-body">
-      لانا، قبل ما تدخل 2027، حابب أعتذر بوضوح وبصدق عن أي كلمة أو لحظة ثقلت
-      عليكِ أو سببت لكِ إزعاج بدون قصد. بصراحة، ما كان قصدي نوصل لهون ولا
-      إنو ييجي مني أي شي يضغطك أو يكسّر خاطرك، وما كان قصدي أزيد حمل فوق تعب
-      الدراسة والامتحانات.
-    </p>
+                <p class="letter-body">
+                    لانا، قبل ما تدخل 2027، حابب أعتذر بوضوح وبصدق عن أي كلمة أو لحظة ثقلت
+                    عليكِ أو سببت لكِ إزعاج بدون قصد. بصراحة، ما كان قصدي نوصل لهون ولا
+                    إنو ييجي مني أي شي يضغطك أو يكسّر خاطرك، وما كان قصدي أزيد حمل فوق تعب
+                    الدراسة والامتحانات.
+                </p>
 
-    <p class="letter-body letter-closing">
-      هذي الرسالة مساحة أمان واحترام وبس — مش باب لعتاب ولا طلب لأي رد.
-      بتمنالك سنة أهدى، وراحة بال، وتوفيق يليق بتعبك.
-    </p>
-  </div>
-</section>
+                <p class="letter-body letter-closing">
+                    هذي الرسالة مساحة أمان واحترام وبس — مش باب لعتاب ولا طلب لأي رد.
+                    بتمنالك سنة أهدى، وراحة بال، وتوفيق يليق بتعبك.
+                </p>
+            </div>
+        </section>
 
-<section class="wishes-section" dir="rtl">
-  <div class="wishes-box">
-    <div class="wishes-header">
-      <span class="wishes-badge" aria-hidden="true">✨</span>
-      <h3 class="wishes-title">كلمة أخيرة مني</h3>
-      <div class="wishes-divider"></div>
-    </div>
+        <section class="wishes-section" dir="rtl">
+            <div class="wishes-box">
+                <div class="wishes-header">
+                    <span class="wishes-badge" aria-hidden="true">✨</span>
+                    <h3 class="wishes-title">كلمة أخيرة مني</h3>
+                    <div class="wishes-divider"></div>
+                </div>
 
-    <p class="wishes-body">
-      مهما اختلف الطريق أو خفّ الكلام، بتمنالك من كل قلبي الخير كله،
-      والتوفيق بكل خطوة بحياتك ودراستك، وأيام يليق فيها تعبك. ويارب الـ
-      2027 تكون سنة خفيفة، مطمئنة، ومليانة أخبار حلوة لالك لانا.
-    </p>
-  </div>
-</section>
-</section>
+                <p class="wishes-body">
+                    مهما اختلف الطريق أو خفّ الكلام، بتمنالك من كل قلبي الخير كله،
+                    والتوفيق بكل خطوة بحياتك ودراستك، وأيام يليق فيها تعبك. ويارب الـ
+                    2027 تكون سنة خفيفة، مطمئنة، ومليانة أخبار حلوة لالك لانا.
+                </p>
+            </div>
+        </section>
 
     </main>
 
-    <!-- 6. مشغل الموسيقى العائم (Bottom-Left) -->
+    <!-- مشغل الموسيقى العائم (Bottom-Left) -->
     <div class="music-player" id="music-player">
         <button class="play-btn" id="play-toggle" type="button" aria-label="تشغيل أو إيقاف اللحن الهادئ">
             <svg id="play-icon" viewBox="0 0 24 24">
@@ -1021,88 +854,84 @@
     </div>
 
     <script>
-   const bgMusic = document.getElementById('bg-music');
-const musicBtn = document.getElementById('music-toggle'); // غيّر المعرّف إذا كان زرّك باسم مختلف
-const TARGET_VOLUME = 0.10; // صوت خفيف ومريح جداً
-const FADE_IN_MS = 6000;  // دخول ناعم خلال 3.5 ثوانٍ
-const FADE_OUT_MS = 1200; // خفوت تدريجي عند الإيقاف
+        const bgMusic = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-toggle');
+        const TARGET_VOLUME = 0.10;
+        const FADE_IN_MS = 6000;
+        const FADE_OUT_MS = 1200;
 
-let isPlaying = false;
-let fadeInterval = null;
-let autoFadeTriggered = false;
+        let isPlaying = false;
+        let fadeInterval = null;
+        let autoFadeTriggered = false;
 
-function fadeVolume(to, durationMs, onComplete) {
-  if (!bgMusic) return;
-  clearInterval(fadeInterval);
+        function fadeVolume(to, durationMs, onComplete) {
+            if (!bgMusic) return;
+            clearInterval(fadeInterval);
 
-  const startVol = bgMusic.volume;
-  const diff = to - startVol;
-  const steps = Math.max(20, Math.round(durationMs / 50));
-  const stepTime = durationMs / steps;
-  let currentStep = 0;
+            const startVol = bgMusic.volume;
+            const diff = to - startVol;
+            const steps = Math.max(20, Math.round(durationMs / 50));
+            const stepTime = durationMs / steps;
+            let currentStep = 0;
 
-  fadeInterval = setInterval(() => {
-    currentStep++;
-    const progress = currentStep / steps;
-    // منحنى ease-in-out حتى تكون البداية شبه غير محسوسة
-    const eased = progress < 0.5
-      ? 2 * progress * progress
-      : 1 - Math.pow(-2 * progress + 2, 2) / 2;
+            fadeInterval = setInterval(() => {
+                currentStep++;
+                const progress = currentStep / steps;
+                const eased = progress < 0.5
+                    ? 2 * progress * progress
+                    : 1 - Math.pow(-2 * progress + 2, 2) / 2;
 
-    bgMusic.volume = Math.max(0, Math.min(1, startVol + diff * eased));
+                bgMusic.volume = Math.max(0, Math.min(1, startVol + diff * eased));
 
-    if (currentStep >= steps) {
-      clearInterval(fadeInterval);
-      bgMusic.volume = Math.max(0, Math.min(1, to));
-      if (typeof onComplete === 'function') onComplete();
-    }
-  }, stepTime);
-}
+                if (currentStep >= steps) {
+                    clearInterval(fadeInterval);
+                    bgMusic.volume = Math.max(0, Math.min(1, to));
+                    if (typeof onComplete === 'function') onComplete();
+                }
+            }, stepTime);
+        }
 
-async function toggleMusic() {
-  if (!bgMusic) return;
+        async function toggleMusic() {
+            if (!bgMusic) return;
 
-  if (!isPlaying) {
-    autoFadeTriggered = false;
-    bgMusic.volume = 0.005;
-    try {
-      await bgMusic.play();
-      isPlaying = true;
-      fadeVolume(TARGET_VOLUME, FADE_IN_MS);
-      if (musicBtn) musicBtn.textContent = 'إيقاف الموسيقى';
-    } catch (err) {
-      console.error('تعذر تشغيل الصوت:', err);
-    }
-  } else {
-    isPlaying = false;
-    fadeVolume(0, FADE_OUT_MS, () => {
-      bgMusic.pause();
-    });
-    if (musicBtn) musicBtn.textContent = 'تشغيل الموسيقى';
-  }
-}
+            if (!isPlaying) {
+                autoFadeTriggered = false;
+                bgMusic.volume = 0.005;
+                try {
+                    await bgMusic.play();
+                    isPlaying = true;
+                    fadeVolume(TARGET_VOLUME, FADE_IN_MS);
+                    if (musicBtn) musicBtn.textContent = 'إيقاف الموسيقى';
+                } catch (err) {
+                    console.error('تعذر تشغيل الصوت:', err);
+                }
+            } else {
+                isPlaying = false;
+                fadeVolume(0, FADE_OUT_MS, () => {
+                    bgMusic.pause();
+                });
+                if (musicBtn) musicBtn.textContent = 'تشغيل الموسيقى';
+            }
+        }
 
-// خفوت هادئ تلقائي قبل نهاية المقطع بثانيتين
-if (bgMusic) {
-  bgMusic.addEventListener('timeupdate', () => {
-    if (!isPlaying || !bgMusic.duration || Number.isNaN(bgMusic.duration)) return;
-    const remaining = bgMusic.duration - bgMusic.currentTime;
-    if (remaining <= 2.2 && !autoFadeTriggered) {
-      autoFadeTriggered = true;
-      fadeVolume(0.01, 1800);
-    }
-    if (bgMusic.currentTime < 1) {
-      autoFadeTriggered = false;
-    }
-  });
-}
+        if (bgMusic) {
+            bgMusic.addEventListener('timeupdate', () => {
+                if (!isPlaying || !bgMusic.duration || Number.isNaN(bgMusic.duration)) return;
+                const remaining = bgMusic.duration - bgMusic.currentTime;
+                if (remaining <= 2.2 && !autoFadeTriggered) {
+                    autoFadeTriggered = true;
+                    fadeVolume(0.01, 1800);
+                }
+                if (bgMusic.currentTime < 1) {
+                    autoFadeTriggered = false;
+                }
+            });
+        }
 
-if (musicBtn) {
-  musicBtn.addEventListener('click', toggleMusic);
-}
-        /* =========================================================
-           1. بديل اختيار الصور المحلية عند عدم العثور على الملف
-           ========================================================= */
+        if (musicBtn) {
+            musicBtn.addEventListener('click', toggleMusic);
+        }
+
         function showFallback(imgEl) {
             imgEl.style.display = 'none';
             const fallback = imgEl.nextElementSibling;
@@ -1117,7 +946,7 @@ if (musicBtn) {
 
             const reader = new FileReader();
             reader.onload = function (e) {
-                const container = inputEl.closest('.photo-frame, .collage-frame');
+                const container = inputEl.closest('.photo-frame, .gallery-slide-frame');
                 if (!container) return;
                 const imgEl = container.querySelector('img');
                 const fallback = container.querySelector('.upload-fallback');
@@ -1132,9 +961,6 @@ if (musicBtn) {
             reader.readAsDataURL(file);
         }
 
-        /* =========================================================
-           2. خلفية بتلات زهر ناعمة وبريق خفيف (HTML5 Canvas)
-           ========================================================= */
         (function initPetalsAndSparkles() {
             const canvas = document.getElementById('petal-canvas');
             if (!canvas) return;
@@ -1196,7 +1022,6 @@ if (musicBtn) {
             function animate() {
                 ctx.clearRect(0, 0, width, height);
 
-                // البريق الناعم
                 for (let i = 0; i < sparkles.length; i++) {
                     const s = sparkles[i];
                     s.alpha += s.delta;
@@ -1209,7 +1034,6 @@ if (musicBtn) {
                     ctx.fill();
                 }
 
-                // بتلات الزهر
                 for (let i = 0; i < petals.length; i++) {
                     const p = petals[i];
                     p.y += p.speedY;
@@ -1237,9 +1061,62 @@ if (musicBtn) {
             resize();
         })();
 
-        /* =========================================================
-           3. مشغل الموسيقى العائم + لحن صندوق موسيقى/بيانو هادئ
-           ========================================================= */
+        (function initGalleryCarousel() {
+            const track = document.getElementById('galleryTrack');
+            if (!track) return;
+            const slides = Array.from(track.children);
+            const prevBtn = document.getElementById('prevSlide');
+            const nextBtn = document.getElementById('nextSlide');
+            const dotsWrap = document.getElementById('galleryDots');
+            let currentIndex = 0;
+
+            slides.forEach((_, idx) => {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', `الذهاب إلى الصورة ${idx + 1}`);
+                dot.addEventListener('click', () => goTo(idx));
+                dotsWrap.appendChild(dot);
+            });
+
+            const dots = Array.from(dotsWrap.children);
+
+            function updateDots() {
+                dots.forEach((dot, idx) => {
+                    dot.setAttribute('aria-current', idx === currentIndex ? 'true' : 'false');
+                });
+            }
+
+            function goTo(targetIndex) {
+                currentIndex = (targetIndex + slides.length) % slides.length;
+                const offset = slides[currentIndex].offsetLeft - track.offsetLeft;
+                track.scrollTo({ left: offset, behavior: 'smooth' });
+                updateDots();
+            }
+
+            prevBtn.addEventListener('click', () => goTo(currentIndex - 1));
+            nextBtn.addEventListener('click', () => goTo(currentIndex + 1));
+
+            track.addEventListener('scroll', () => {
+                const center = track.scrollLeft + track.clientWidth / 2;
+                let closest = 0;
+                let minDist = Infinity;
+
+                slides.forEach((slide, idx) => {
+                    const slideCenter = slide.offsetLeft - track.offsetLeft + slide.clientWidth / 2;
+                    const dist = Math.abs(center - slideCenter);
+                    if (dist < minDist) {
+                        minDist = dist;
+                        closest = idx;
+                    }
+                });
+
+                currentIndex = closest;
+                updateDots();
+            }, { passive: true });
+
+            updateDots();
+        })();
+
         (function initAudioPlayer() {
             const playerEl = document.getElementById('music-player');
             const toggleBtn = document.getElementById('play-toggle');
@@ -1253,7 +1130,6 @@ if (musicBtn) {
             let loopTimer = null;
             let noteStep = 0;
 
-            // نغمات هادئة ولطيفة بأسلوب Music Box / بيانو ناعم
             const melody = [
                 523.25, 659.25, 783.99, 659.25,
                 440.00, 523.25, 659.25, 523.25,
